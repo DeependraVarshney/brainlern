@@ -1,0 +1,25 @@
+"use client"
+
+import { Header } from "@/components/header"
+import { Hero } from "@/components/hero"
+import { About } from "@/components/about"
+import { CareerLibrary } from "@/components/career-library"
+import { Mentors } from "@/components/mentors"
+import { Roadmap } from "@/components/roadmap"
+import { Testimonials } from "@/components/testimonials"
+import { Footer } from "@/components/footer"
+
+export default function Home() {
+  return (
+    <main className="min-h-screen bg-background">
+      <Header />
+      <Hero />
+      <About />
+      <CareerLibrary />
+      <Mentors />
+      <Roadmap />
+      <Testimonials />
+      <Footer />
+    </main>
+  )
+}
