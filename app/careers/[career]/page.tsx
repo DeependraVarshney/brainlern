@@ -6,9 +6,9 @@ import { CareerDetail } from "@/components/career-detail"
 import { getCareerBySlug, getAllCareerSlugs } from "@/lib/careers-data"
 
 interface CareerPageProps {
-  params: {
+  params: Promise<{
     career: string
-  }
+  }>
 }
 
 export async function generateStaticParams() {
@@ -18,7 +18,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: CareerPageProps): Promise<Metadata> {
-  const career = getCareerBySlug(params.career)
+  const { career: careerSlug } = await params
+  const career = getCareerBySlug(careerSlug)
 
   if (!career) {
     return {
@@ -32,8 +33,9 @@ export async function generateMetadata({ params }: CareerPageProps): Promise<Met
   }
 }
 
-export default function CareerPage({ params }: CareerPageProps) {
-  const career = getCareerBySlug(params.career)
+export default async function CareerPage({ params }: CareerPageProps) {
+  const { career: careerSlug } = await params
+  const career = getCareerBySlug(careerSlug)
 
   if (!career) {
     notFound()
