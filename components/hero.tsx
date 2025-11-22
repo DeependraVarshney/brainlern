@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
 export function Hero() {
@@ -12,14 +13,17 @@ export function Hero() {
             <span className="bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">Early.</span>
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            BrainLern helps students from class 8 to 10 explore careers, learn from real achievers, and build their
+            BrainLern helps students from class 8 to 10 explore 16+ diverse careers, learn from real achievers, and build their
             personalized success roadmap.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 pt-4">
-            <button className="px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold rounded-full hover:shadow-lg smooth-transition flex items-center justify-center gap-2">
+            <Link
+              href="/careers"
+              className="px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold rounded-full hover:shadow-lg smooth-transition flex items-center justify-center gap-2"
+            >
               Explore Careers
               <ArrowRight size={20} />
-            </button>
+            </Link>
             <button className="px-8 py-4 border-2 border-green-500 text-green-600 font-semibold rounded-full hover:bg-green-50 smooth-transition">
               Join as Mentor
             </button>
