@@ -1,14 +1,23 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import Link from "next/link"
+import { useSearchParams } from "next/navigation"
 import { ArrowRight, Search, Filter } from "lucide-react"
 import { careersData, getAllCategories } from "@/lib/careers-data"
 
 export function CareersLibrary() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("All")
+  const searchParams = useSearchParams()
+  const categoryParam = searchParams.get("category")
+  const [selectedCategory, setSelectedCategory] = useState<string>(categoryParam || "All")
   const [searchQuery, setSearchQuery] = useState("")
   const categories = ["All", ...getAllCategories()]
+
+  useEffect(() => {
+    if (categoryParam) {
+      setSelectedCategory(categoryParam)
+    }
+  }, [categoryParam])
 
   const filteredCareers = useMemo(() => {
     return careersData.filter((career) => {
