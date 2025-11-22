@@ -1,5 +1,3 @@
-"use client"
-
 import { ArrowRight, CheckCircle2, Users, TrendingUp, BookOpen, Briefcase } from "lucide-react"
 import type { CareerData } from "@/lib/careers-data"
 
