@@ -219,6 +219,35 @@ export function CareerDetail({ career }: CareerDetailProps) {
         </div>
       </section>
 
+      {/* Related Careers */}
+      {relatedCareers.length > 0 && (
+        <section className="px-6 md:px-16 py-16 md:py-24">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl font-bold mb-12 text-foreground">Related Careers in {career.category}</h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {relatedCareers.map((relatedCareer) => {
+                const RelatedIcon = relatedCareer.icon
+                return (
+                  <Link
+                    key={relatedCareer.id}
+                    href={`/careers/${relatedCareer.slug}`}
+                    className={`bg-gradient-to-br ${relatedCareer.color} rounded-2xl p-6 text-white group hover:shadow-lg smooth-transition transform hover:scale-105`}
+                  >
+                    <RelatedIcon className="w-10 h-10 mb-3 group-hover:scale-110 smooth-transition" />
+                    <h3 className="text-xl font-bold mb-2">{relatedCareer.title}</h3>
+                    <p className="text-white/80 text-sm mb-4">{relatedCareer.tagline}</p>
+                    <span className="inline-flex items-center gap-2 text-white font-semibold text-sm group-hover:gap-3 smooth-transition">
+                      Learn More
+                      <ArrowRight size={16} />
+                    </span>
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* CTA Section */}
       <section className="px-6 md:px-16 py-16 md:py-24 bg-muted">
         <div className="max-w-4xl mx-auto text-center">
