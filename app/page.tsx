@@ -3,7 +3,7 @@
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
 import { About } from "@/components/about"
-import { CareerLibrary } from "@/components/career-library"
+import { CareerPreview } from "@/components/career-preview"
 import { Mentors } from "@/components/mentors"
 import { Roadmap } from "@/components/roadmap"
 import { Testimonials } from "@/components/testimonials"
@@ -15,7 +15,7 @@ export default function Home() {
       <Header />
       <Hero />
       <About />
-      <CareerLibrary />
+      <CareerPreview />
       <Mentors />
       <Roadmap />
       <Testimonials />
