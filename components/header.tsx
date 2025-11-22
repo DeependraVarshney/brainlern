@@ -23,14 +23,14 @@ export function Header() {
         <nav
           className={`${isOpen ? "flex" : "hidden"} md:flex absolute md:relative top-16 md:top-0 left-0 right-0 md:left-auto md:right-auto flex-col md:flex-row gap-6 p-6 md:p-0 bg-background md:bg-transparent border-b md:border-b-0 border-border md:border-0`}
         >
-          <a href="#explore" className="text-foreground hover:text-primary smooth-transition">
-            Explore
+          <a href="/" className="text-foreground hover:text-primary smooth-transition">
+            Home
+          </a>
+          <a href="/careers" className="text-foreground hover:text-primary smooth-transition">
+            Careers
           </a>
           <a href="#mentors" className="text-foreground hover:text-primary smooth-transition">
             Mentors
-          </a>
-          <a href="#roadmap" className="text-foreground hover:text-primary smooth-transition">
-            Roadmap
           </a>
           <a href="#about" className="text-foreground hover:text-primary smooth-transition">
             About
