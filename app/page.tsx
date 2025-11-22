@@ -8,6 +8,7 @@ import { CareerPreview } from "@/components/career-preview"
 import { Mentors } from "@/components/mentors"
 import { Roadmap } from "@/components/roadmap"
 import { Testimonials } from "@/components/testimonials"
+import { CareerFinder } from "@/components/career-finder"
 import { Footer } from "@/components/footer"
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
       <Mentors />
       <Roadmap />
       <Testimonials />
+      <CareerFinder />
       <Footer />
     </main>
   )
