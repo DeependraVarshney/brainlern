@@ -1,5 +1,8 @@
-import { ArrowRight, CheckCircle2, Users, TrendingUp, BookOpen, Briefcase } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, CheckCircle2, Users, TrendingUp, BookOpen, Briefcase, ExternalLink } from "lucide-react"
 import type { CareerData } from "@/lib/careers-data"
+import { getCareersByCategory } from "@/lib/careers-data"
+import { Breadcrumb } from "@/components/breadcrumb"
 
 interface CareerDetailProps {
   career: CareerData
@@ -7,9 +10,23 @@ interface CareerDetailProps {
 
 export function CareerDetail({ career }: CareerDetailProps) {
   const Icon = career.icon
+  const relatedCareers = getCareersByCategory(career.category).filter((c) => c.id !== career.id).slice(0, 3)
 
   return (
     <main className="min-h-screen bg-background">
+      {/* Breadcrumb */}
+      <section className="px-6 md:px-16 py-4 md:py-6 bg-muted border-b border-border">
+        <div className="max-w-6xl mx-auto">
+          <Breadcrumb
+            items={[
+              { label: "Careers", href: "/careers" },
+              { label: career.category, href: `/careers?category=${career.category}` },
+              { label: career.title },
+            ]}
+          />
+        </div>
+      </section>
+
       {/* Hero Section */}
       <section className={`bg-gradient-to-br ${career.color} text-white py-20 md:py-32 px-6 md:px-16`}>
         <div className="max-w-6xl mx-auto">
